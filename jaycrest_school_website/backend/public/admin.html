@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Admin - Jaycrest</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/css/style.css" /></head>
+<body>
+  <header><h1>Admin Panel</h1></header>
+  <main>
+    <div>
+      <h3>Create Student</h3>
+      <form id="createStudent">
+        <label>Admission No <input id="admNo" required></label><br/>
+        <label>Name <input id="sname" required></label><br/>
+        <label>Class <input id="sclass"></label><br/>
+        <button>Create</button>
+      </form>
+    </div>
+    <div>
+      <h3>Students</h3>
+      <pre id="students"></pre>
+    </div>
+    <div>
+      <h3>Add Result</h3>
+      <form id="resForm">
+        <label>Admission No <input id="rAdm" required></label><br/>
+        <label>Grades JSON <textarea id="grades" placeholder='{"Math":"A","English":"B+"}'></textarea></label><br/>
+        <button>Add Result</button>
+      </form>
+    </div>
+    <div id="msg"></div>
+  </main>
+  <script>
+    async function loadStudents(){
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/students', {headers:{'authorization':'Bearer '+token}});
+      const j = await res.json();
+      if(res.ok) document.getElementById('students').innerText = JSON.stringify(j, null, 2);
+      else document.getElementById('students').innerText = j.error || 'Cannot load';
+    }
+    document.getElementById('createStudent').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('token');
+      const admNo = document.getElementById('admNo').value;
+      const name = document.getElementById('sname').value;
+      const sclass = document.getElementById('sclass').value;
+      const res = await fetch('/api/students', {method:'POST', headers:{'content-type':'application/json','authorization':'Bearer '+token}, body: JSON.stringify({admissionNumber:admNo, name, class: sclass})});
+      const j = await res.json();
+      document.getElementById('msg').innerText = res.ok ? 'Student created' : (j.error || 'Error');
+      loadStudents();
+    });
+    document.getElementById('resForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('token');
+      const admissionNumber = document.getElementById('rAdm').value;
+      let grades = {};
+      try { grades = JSON.parse(document.getElementById('grades').value); } catch(err){ document.getElementById('msg').innerText='Invalid JSON for grades'; return; }
+      const res = await fetch('/api/results', {method:'POST', headers:{'content-type':'application/json','authorization':'Bearer '+token}, body: JSON.stringify({admissionNumber, grades})});
+      const j = await res.json();
+      document.getElementById('msg').innerText = res.ok ? 'Result added' : (j.error || 'Error');
+    });
+    // initialize
+    loadStudents();
+  </script>
+</body>
+</html>

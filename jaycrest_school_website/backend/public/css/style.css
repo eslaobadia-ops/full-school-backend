@@ -1,0 +1,8 @@
+body{font-family: Arial, sans-serif; margin:0; padding:0; color:#222}
+.site-header{background:#00539C;color:white;padding:12px}
+.site-header h1{margin:0}
+.site-header nav{margin-top:6px}
+main{padding:16px}
+footer{background:#f2f2f2;padding:12px;text-align:center;margin-top:20px}
+pre{background:#fafafa;padding:10px;border:1px solid #ddd;overflow:auto}
+form label{display:block;margin:6px 0}

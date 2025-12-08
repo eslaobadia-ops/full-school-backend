@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Student Dashboard - Jaycrest</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/css/style.css" /></head>
+<body>
+  <header><h1>Student Dashboard</h1></header>
+  <main>
+    <div id="profile"></div>
+    <div>
+      <h3>Your Payments</h3>
+      <pre id="payments"></pre>
+    </div>
+  </main>
+  <script>
+    async function loadProfile(){
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/profile', {headers:{'authorization':'Bearer '+token}});
+      const j = await res.json();
+      if(res.ok) document.getElementById('profile').innerText = JSON.stringify(j, null, 2);
+      else document.getElementById('profile').innerText = j.error || 'Error';
+    }
+    async function loadPayments(){
+      // payments endpoint not public; we read db via results for demo by reusing /api/profile and then fetching payments from server db (not implemented read-only). For demo, show note.
+      document.getElementById('payments').innerText = 'Payments are recorded on mock payment endpoint. Admin can view payments in db.json';
+    }
+    loadProfile();
+    loadPayments();
+  </script>
+</body>
+</html>

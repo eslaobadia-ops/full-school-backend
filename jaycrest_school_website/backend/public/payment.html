@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Payments - Jaycrest</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/css/style.css" /></head>
+<body>
+  <header><h1>Payments (Mock)</h1></header>
+  <main>
+    <p>This is a mock payment flow. It records a payment in the backend DB but does not process real money.</p>
+    <form id="payForm">
+      <label>Amount (NGN) <input type="number" id="amount" required></label><br/>
+      <label>Purpose <input type="text" id="purpose" required></label><br/>
+      <button type="submit">Pay (Mock)</button>
+    </form>
+    <div id="msg"></div>
+  </main>
+  <script>
+    document.getElementById('payForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('token');
+      if(!token){ document.getElementById('msg').innerText = 'Please login before making payments.'; return; }
+      const amount = document.getElementById('amount').value;
+      const purpose = document.getElementById('purpose').value;
+      const res = await fetch('/api/payment', {method:'POST', headers:{'content-type':'application/json','authorization':'Bearer '+token}, body: JSON.stringify({amount, purpose})});
+      const j = await res.json();
+      if(res.ok){
+        document.getElementById('msg').innerText = 'Payment successful (mock). Reference: ' + j.payment.reference;
+      } else {
+        document.getElementById('msg').innerText = j.error || 'Payment failed';
+      }
+    });
+  </script>
+</body>
+</html>

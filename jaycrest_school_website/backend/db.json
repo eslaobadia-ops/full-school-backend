@@ -1,0 +1,42 @@
+{
+  "users": [],
+  "students": [
+    {
+      "id": "s1",
+      "admissionNumber": "JAY001",
+      "name": "Alice Johnson",
+      "class": "JS1"
+    },
+    {
+      "id": "s2",
+      "admissionNumber": "JAY002",
+      "name": "Mohammed Ali",
+      "class": "JS2"
+    }
+  ],
+  "results": [
+    {
+      "id": "r1",
+      "admissionNumber": "JAY001",
+      "term": "First",
+      "year": 2025,
+      "grades": {
+        "Math": "A",
+        "English": "B+",
+        "Science": "A-"
+      }
+    },
+    {
+      "id": "r2",
+      "admissionNumber": "JAY002",
+      "term": "First",
+      "year": 2025,
+      "grades": {
+        "Math": "B",
+        "English": "A",
+        "Science": "B+"
+      }
+    }
+  ],
+  "payments": []
+}

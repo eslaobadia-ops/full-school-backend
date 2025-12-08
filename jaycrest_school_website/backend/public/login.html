@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Login - Jaycrest</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/css/style.css" /></head>
+<body>
+  <header><h1>Login</h1></header>
+  <main>
+    <form id="loginForm">
+      <label>Email <input type="email" id="email" required></label><br/>
+      <label>Password <input type="password" id="password" required></label><br/>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/register.html">Register</a></p>
+    <div id="msg"></div>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const res = await fetch('/api/login', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({email,password})});
+      const j = await res.json();
+      if(res.ok){
+        localStorage.setItem('token', j.token);
+        localStorage.setItem('user', JSON.stringify(j.user));
+        // redirect based on role
+        if(j.user.role === 'admin'){ location.href = '/admin.html'; } else { location.href = '/student.html'; }
+      } else {
+        document.getElementById('msg').innerText = j.error || 'Login failed';
+      }
+    });
+  </script>
+</body>
+</html>
